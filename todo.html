@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #txtTask {
+            padding: 10px;
+
+        }
+            button {
+                padding: 12px;
+                background: hsla(240, 100%, 50%, 0.5);
+                border: none;
+                border-radius: 10px;
+                
+            }
+    
+    </style>
+</head>
+<body>
+    <ul id="taskList">
+        
+
+    </ul>
+    <input type="text" id="txtTask" placeholder="Enter a task">
+    <button onclick="Addtask()">+</button>
+    <script>
+        function Addtask() {
+            let txt = document.getElementById("txtTask");
+            let task = txt.value;
+            let ul = document.getElementById("taskList");
+            let li = document.createElement("li");
+            li.textContent = task;
+            li.style.background = "hsla(120, 100%, 50%, 0.5)";
+            ul.appendChild(li);
+            txt.value = "";
+
+            let button = document.createElement("button");
+            button.textContent = "x";
+            button.style.background = "hsla(0, 100%, 50%, 0.5)";
+            button.style.padding = "5px";
+            button.style.borderRadius = "2px";
+            button.style.marginLeft = "10px";
+            button.style.marginTop = "5px";
+            li.appendChild(button);
+            button.addEventListener("click", function() {
+                li.remove();
+            })
+
+
+
+            
+
+        }
+    </script>
+</body>
+</html>
